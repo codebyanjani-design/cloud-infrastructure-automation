@@ -11,12 +11,12 @@ This repository contains a robust, production-grade Infrastructure-as-Code (IaC)
 graph TD
     User[Internet Traffic] --> IGW[Internet Gateway]
     IGW --> ALB[Application Load Balancer - Public Subnet]
-    
-    subgraph Virtual Private Cloud (VPC)
+
+    subgraph "Virtual Private Cloud (VPC)"
         ALB --> ECS[ECS Fargate Tasks - Private Subnet]
         ECS --> RDS[(Multi-AZ RDS PostgreSQL - Private Subnet)]
     end
-    
+
     TF[Terraform CLI / CI Pipeline] -->|State Lock| DynamoDB[(DynamoDB Lock Table)]
     TF -->|State Storage| S3[(S3 Backend)]
     TF -->|Provisions via API| IGW
